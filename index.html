@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhia Aissa · Software Engineer</title>
+  <meta name="description" content="Dhia Aissa, software engineer in Tunisia. I turn manual work into live systems: .NET, Angular, SQL Server, React Native, Flutter.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="canonical" href="https://dhiaaissa.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dhiaaissa.github.io/">
+  <meta property="og:title" content="Dhia Aissa · Software Engineer">
+  <meta property="og:description" content="Software engineer in Tunisia. I turn manual work into live systems: .NET, Angular, SQL Server, React Native, Flutter.">
+  <meta property="og:image" content="https://dhiaaissa.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dhia Aissa, software engineer, full-stack and mobile, Tunisia">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* runs before paint: language, and whether to play the intro */
+    (function () {
+      var d = document.documentElement;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var saved = null, q = new URLSearchParams(location.search).get("lang");
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var lang = q === "fr" || (!q && saved === "fr") ? "fr" : "en";
+      d.setAttribute("data-lang", lang); d.lang = lang;
+      d.classList.add("js");
+      if (!reduce) {
+        d.classList.add("anim");
+        try {
+          if (!sessionStorage.getItem("seen")) {
+            d.classList.add("is-loading");
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual"; // the intro starts at the top
+          }
+        } catch (e) {}
+      }
+      // safety net: never leave the page hidden if a script fails to load
+      setTimeout(function () { if (!window.__ready) d.classList.remove("anim", "is-loading"); }, 4000);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0B'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23FF4A1C'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#about"><span data-l="en">Skip to content</span><span data-l="fr">Aller au contenu</span></a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<!-- shared arrowhead for the diagrams -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- intro, first visit only -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__row mono"><span>Dhia Aissa</span><span>Portfolio · 2026</span></div>
+  <div class="loader__count"><span id="loader-n">000</span></div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<header class="hdr">
+  <a class="hdr__logo" href="#top" aria-label="Dhia Aissa, back to top">Dhia Aissa<span class="hdr__dot"></span></a>
+  <nav class="hdr__nav" aria-label="Sections">
+    <a href="#about"><span class="roll" data-l="en"><span>About</span></span><span class="roll" data-l="fr"><span>À propos</span></span></a>
+    <a href="#systems"><span class="roll" data-l="en"><span>Systems</span></span><span class="roll" data-l="fr"><span>Systèmes</span></span></a>
+    <a href="#work"><span class="roll" data-l="en"><span>Work</span></span><span class="roll" data-l="fr"><span>Projets</span></span></a>
+    <a href="#contact"><span class="roll" data-l="en"><span>Contact</span></span><span class="roll" data-l="fr"><span>Contact</span></span></a>
+  </nav>
+  <div class="hdr__right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn" href="assets/cv/cv-dhia-aissa-en.pdf" data-l="en" download data-magnetic>CV ↓</a>
+    <a class="btn" href="assets/cv/cv-dhia-aissa-fr.pdf" data-l="fr" download data-magnetic>CV ↓</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__open">Menu</span>
+      <span class="menu-btn__close"><span data-l="en">Close</span><span data-l="fr">Fermer</span></span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- full-screen index: every section and every project, one click away -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Index" hidden data-lenis-prevent>
+  <div class="menu__inner">
+    <nav class="menu__main" aria-label="Sections">
+      <a href="#about"><span class="menu__n mono">01</span><span class="menu__t"><span class="menu__ti" data-l="en">About</span><span class="menu__ti" data-l="fr">À propos</span></span></a>
+      <a href="#systems"><span class="menu__n mono">02</span><span class="menu__t"><span class="menu__ti" data-l="en">Systems</span><span class="menu__ti" data-l="fr">Systèmes</span></span></a>
+      <a href="#work"><span class="menu__n mono">03</span><span class="menu__t"><span class="menu__ti" data-l="en">Work</span><span class="menu__ti" data-l="fr">Projets</span></span></a>
+      <a href="#more"><span class="menu__n mono">04</span><span class="menu__t"><span class="menu__ti" data-l="en">Also built</span><span class="menu__ti" data-l="fr">Aussi réalisés</span></span></a>
+      <a href="#path"><span class="menu__n mono">05</span><span class="menu__t"><span class="menu__ti" data-l="en">Path</span><span class="menu__ti" data-l="fr">Parcours</span></span></a>
+      <a href="#contact"><span class="menu__n mono">06</span><span class="menu__t"><span class="menu__ti">Contact</span></span></a>
+    </nav>
+    <div class="menu__projects">
+      <div class="menu__group">
+        <p class="menu__h mono"><span data-l="en">Poulina systems</span><span data-l="fr">Systèmes Poulina</span></p>
+        <ol>
+          <li><a href="#sys-plc"><span class="n mono">01</span><span class="t"><span data-l="en">PLC management</span><span data-l="fr">Gestion des automates</span></span></a></li>
+          <li><a href="#sys-pv"><span class="n mono">02</span><span class="t"><span data-l="en">Photovoltaics</span><span data-l="fr">Photovoltaïque</span></span></a></li>
+          <li><a href="#sys-waste"><span class="n mono">03</span><span class="t"><span data-l="en">Waste management</span><span data-l="fr">Gestion des déchets</span></span></a></li>
+          <li><a href="#sys-gipa"><span class="n mono">04</span><span class="t">GIPA</span></a></li>
+        </ol>
+      </div>
+      <div class="menu__group">
+        <p class="menu__h mono"><span data-l="en">Selected work</span><span data-l="fr">Projets choisis</span></p>
+        <ol>
+          <li><a href="#work-sabeel"><span class="n mono">01</span><span class="t">Sabeel</span></a></li>
+          <li><a href="#work-surgeryapp"><span class="n mono">02</span><span class="t">SurgeryApp</span></a></li>
+          <li><a href="#work-automation"><span class="n mono">03</span><span class="t"><span data-l="en">Process automation</span><span data-l="fr">Automatisation des processus</span></span></a></li>
+          <li><a href="#work-eurojobmatch"><span class="n mono">04</span><span class="t">EuroJobMatch</span></a></li>
+          <li><a href="#work-joy"><span class="n mono">05</span><span class="t">Joy&amp;</span></a></li>
+          <li><a href="#work-carb"><span class="n mono">06</span><span class="t">Carb Cycle</span></a></li>
+        </ol>
+      </div>
+      <div class="menu__group">
+        <p class="menu__h mono"><span data-l="en">Also built</span><span data-l="fr">Également réalisés</span></p>
+        <ol>
+          <li><a href="#built-collabhub"><span class="n mono">01</span><span class="t">CollabHub</span></a></li>
+          <li><a href="#built-electrogo"><span class="n mono">02</span><span class="t">ElectroGo</span></a></li>
+          <li><a href="#built-khadamni"><span class="n mono">03</span><span class="t">Khadamni</span></a></li>
+        </ol>
+      </div>
+    </div>
+    <div class="menu__foot mono">
+      <a href="mailto:dhiaaissa56@gmail.com">dhiaaissa56@gmail.com</a>
+      <a href="tel:+21620721772">+216 20 721 772</a>
+      <a href="https://www.linkedin.com/in/dhia-aissa-96b65b203" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/dhiaaissa" rel="noopener">GitHub ↗</a>
+      <a href="assets/cv/cv-dhia-aissa-en.pdf" download data-l="en">CV ↓</a>
+      <a href="assets/cv/cv-dhia-aissa-fr.pdf" download data-l="fr">CV ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- floating section bar: where you are, previous / next, back to top -->
+<nav class="secbar" aria-label="Section navigation">
+  <button type="button" data-step="-1"><span aria-hidden="true">←</span><span class="sr"><span data-l="en">Previous section</span><span data-l="fr">Section précédente</span></span></button>
+  <button type="button" class="secbar__now"><b class="secbar__n">01</b><span class="secbar__name">About</span><span class="secbar__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr"><span data-l="en">, open the index</span><span data-l="fr">, ouvrir l’index</span></span></button>
+  <button type="button" data-step="1"><span aria-hidden="true">→</span><span class="sr"><span data-l="en">Next section</span><span data-l="fr">Section suivante</span></span></button>
+  <button type="button" class="secbar__top"><span aria-hidden="true">↑</span><span class="sr"><span data-l="en">Back to top</span><span data-l="fr">Haut de page</span></span></button>
+</nav>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" data-theme="dark">
+    <div class="hero__meta mono">
+      <p><span data-l="en">Software engineer</span><span data-l="fr">Ingénieur logiciel</span><br>Full-stack &amp; mobile</p>
+      <p class="hero__now"><span data-l="en">Now</span><span data-l="fr">Actuellement</span><br>Poulina Group Holding</p>
+      <p class="hero__where">Ben Arous, TN<br><time class="clock">--:--</time></p>
+    </div>
+
+    <div class="hero__stage">
+      <h1 class="hero__name" aria-label="Dhia Aissa">
+        <span class="hero__line" aria-hidden="true">Dhia</span>
+        <span class="hero__line hero__line--2" aria-hidden="true">Aissa</span>
+      </h1>
+      <nav class="hero__index mono" aria-label="Projects">
+        <div>
+          <p class="hero__index-h"><span data-l="en">Poulina systems</span><span data-l="fr">Systèmes Poulina</span></p>
+          <ol>
+            <li><a href="#sys-plc"><span class="n">01</span><span class="t"><span data-l="en">PLC management</span><span data-l="fr">Gestion des automates</span></span></a></li>
+            <li><a href="#sys-pv"><span class="n">02</span><span class="t"><span data-l="en">Photovoltaics</span><span data-l="fr">Photovoltaïque</span></span></a></li>
+            <li><a href="#sys-waste"><span class="n">03</span><span class="t"><span data-l="en">Waste management</span><span data-l="fr">Gestion des déchets</span></span></a></li>
+            <li><a href="#sys-gipa"><span class="n">04</span><span class="t">GIPA</span></a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="hero__index-h"><span data-l="en">Selected work</span><span data-l="fr">Projets choisis</span></p>
+          <ol>
+            <li><a href="#work-sabeel"><span class="n">01</span><span class="t">Sabeel</span></a></li>
+            <li><a href="#work-surgeryapp"><span class="n">02</span><span class="t">SurgeryApp</span></a></li>
+            <li><a href="#work-automation"><span class="n">03</span><span class="t"><span data-l="en">Process automation</span><span data-l="fr">Automatisation des processus</span></span></a></li>
+            <li><a href="#work-eurojobmatch"><span class="n">04</span><span class="t">EuroJobMatch</span></a></li>
+            <li><a href="#work-joy"><span class="n">05</span><span class="t">Joy&amp;</span></a></li>
+            <li><a href="#work-carb"><span class="n">06</span><span class="t">Carb Cycle</span></a></li>
+          </ol>
+        </div>
+      </nav>
+    </div>
+
+    <div class="hero__foot">
+      <p class="hero__intro">
+        <span data-l="en">I build business apps end to end: the database, the API, the back-office and the mobile app used on site.</span>
+        <span data-l="fr">Je conçois des applications métier de bout en bout&nbsp;: base de données, API, back-office et appli mobile terrain.</span>
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--lg btn--hot" href="#systems" data-magnetic><span data-l="en">See the work →</span><span data-l="fr">Voir les projets →</span></a>
+        <a class="btn btn--lg" href="#contact" data-magnetic>Contact</a>
+        <a class="btn btn--lg" href="assets/cv/cv-dhia-aissa-en.pdf" data-l="en" download data-magnetic>CV ↓</a>
+        <a class="btn btn--lg" href="assets/cv/cv-dhia-aissa-fr.pdf" data-l="fr" download data-magnetic>CV ↓</a>
+      </div>
+      <a class="hero__scroll mono" href="#about"><span data-l="en">Scroll</span><span data-l="fr">Défiler</span><i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <section class="band" data-theme="dark" aria-label="Stack">
+    <div class="marquee marquee--big" data-dir="1" data-dur="34">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>.NET / C#</span><i></i><span class="o">Angular</span><i></i><span>SQL Server</span><i></i><span class="o">React Native</span><i></i><span>Spring Boot</span><i></i><span class="o">Flutter</span><i></i><span>Node.js</span><i></i><span class="o">TypeScript</span><i></i><span>PostgreSQL</span><i></i><span class="o">Docker</span><i></i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>.NET / C#</span><i></i><span class="o">Angular</span><i></i><span>SQL Server</span><i></i><span class="o">React Native</span><i></i><span>Spring Boot</span><i></i><span class="o">Flutter</span><i></i><span>Node.js</span><i></i><span class="o">TypeScript</span><i></i><span>PostgreSQL</span><i></i><span class="o">Docker</span><i></i>
+        </div>
+      </div>
+    </div>
+    <div class="marquee marquee--small mono" data-dir="-1" data-dur="40">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span data-l="en">Supervision platforms</span><span data-l="fr">Plateformes de supervision</span><i></i>
+          <span data-l="en">KPI dashboards</span><span data-l="fr">Tableaux de bord KPI</span><i></i>
+          <span data-l="en">Field mobile apps</span><span data-l="fr">Applis mobiles terrain</span><i></i>
+          <span>Back-offices</span><i></i>
+          <span data-l="en">Automated reporting</span><span data-l="fr">Reporting automatisé</span><i></i>
+          <span data-l="en">Data models</span><span data-l="fr">Modèles de données</span><i></i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span data-l="en">Supervision platforms</span><span data-l="fr">Plateformes de supervision</span><i></i>
+          <span data-l="en">KPI dashboards</span><span data-l="fr">Tableaux de bord KPI</span><i></i>
+          <span data-l="en">Field mobile apps</span><span data-l="fr">Applis mobiles terrain</span><i></i>
+          <span>Back-offices</span><i></i>
+          <span data-l="en">Automated reporting</span><span data-l="fr">Reporting automatisé</span><i></i>
+          <span data-l="en">Data models</span><span data-l="fr">Modèles de données</span><i></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 ABOUT ================= -->
+  <section class="about" id="about" data-theme="light">
+    <div class="wrap">
+      <p class="label mono">(01) <span data-l="en">About</span><span data-l="fr">À propos</span></p>
+      <div class="about__grid">
+        <figure class="about__photo" data-reveal="img">
+          <img src="assets/me.jpg" width="800" height="800" alt="Portrait of Dhia Aissa">
+        </figure>
+        <div class="about__text">
+          <p class="scrub" data-l="en">Since October 2025 I’ve built business applications end to end at Poulina Group Holding: the SQL Server model, the .NET API, the Angular back-office and the React Native app used on site. My job is to make manual work disappear.</p>
+          <p class="scrub" data-l="fr">Depuis octobre 2025, je construis des applications métier de bout en bout chez Poulina Group Holding&nbsp;: le modèle SQL Server, l’API .NET, le back-office Angular et l’appli React Native utilisée sur le terrain. Mon travail&nbsp;: faire disparaître le travail manuel.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal="up">
+          <span class="stat__n"><span class="count" data-to="4">4</span></span>
+          <span class="stat__l mono"><span data-l="en">Production systems</span><span data-l="fr">Systèmes en production</span></span>
+        </div>
+        <div class="stat" data-reveal="up">
+          <span class="stat__n"><span class="count" data-to="1">1</span>+</span>
+          <span class="stat__l mono"><span data-l="en">Year in industry</span><span data-l="fr">An en entreprise</span></span>
+        </div>
+        <div class="stat" data-reveal="up">
+          <span class="stat__n"><span class="count" data-to="9">9</span></span>
+          <span class="stat__l mono"><span data-l="en">Side &amp; school projects</span><span data-l="fr">Projets perso &amp; d’école</span></span>
+        </div>
+        <div class="stat" data-reveal="up">
+          <span class="stat__n"><span class="count" data-to="3">3</span></span>
+          <span class="stat__l mono"><span data-l="en">Languages: AR · FR · EN</span><span data-l="fr">Langues&nbsp;: AR · FR · EN</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 SYSTEMS (Poulina) ================= -->
+  <section class="systems" id="systems" data-theme="dark">
+    <div class="wrap systems__head">
+      <p class="label mono">(02) <span data-l="en">Production systems</span><span data-l="fr">Systèmes en production</span></p>
+      <h2 class="title" data-split><span data-l="en">Built for Poulina</span><span data-l="fr">Conçus pour Poulina</span></h2>
+      <p class="systems__note" data-reveal="up">
+        <span data-l="en">Four systems running across Poulina Group Holding’s subsidiaries. They’re confidential, so there are no screenshots: the diagrams are simplified and drawn for this page.</span>
+        <span data-l="fr">Quatre systèmes en service dans les filiales de Poulina Group Holding. Ils sont confidentiels, donc pas de captures&nbsp;: les schémas sont simplifiés et dessinés pour cette page.</span>
+      </p>
+    </div>
+
+    <div class="systems__pin">
+      <div class="systems__track">
+
+        <article class="sys" id="sys-plc">
+          <div class="sys__text">
+            <p class="sys__n" aria-hidden="true">01</p>
+            <h3 class="sys__title"><span data-l="en">PLC management</span><span data-l="fr">Gestion des automates</span></h3>
+            <p class="sys__tag"><span data-l="en">Supervision platform for building automation controllers.</span><span data-l="fr">Plateforme de supervision des automates du bâtiment.</span></p>
+            <dl class="sys__swap">
+              <div class="before"><dt class="mono"><span data-l="en">Before</span><span data-l="fr">Avant</span></dt><dd><span data-l="en">Manual on-site readings</span><span data-l="fr">Relevés manuels sur site</span></dd></div>
+              <div class="after"><dt class="mono"><span data-l="en">Now</span><span data-l="fr">Désormais</span></dt><dd><span data-l="en">Real-time equipment status, remote control and configurable rules</span><span data-l="fr">État des équipements en temps réel, commande à distance et règles configurables</span></dd></div>
+            </dl>
+            <p class="sys__stack mono">.NET · Angular · SQL Server</p>
+          </div>
+          <figure class="sys__fig sch">
+            <svg viewBox="0 0 560 200" role="img" aria-label="Block diagram: controllers feed an acquisition layer and rules engine, which feeds the supervision interface used by the operator; commands go back to the controllers.">
+          <g class="sch__box">
+            <rect x="10" y="18" width="84" height="36"/><rect x="10" y="78" width="84" height="36"/><rect x="10" y="138" width="84" height="36"/>
+            <rect x="160" y="70" width="120" height="52"/>
+            <rect x="330" y="52" width="130" height="88"/>
+            <rect x="490" y="78" width="62" height="36"/>
+          </g>
+          <g class="sch__txt">
+            <text x="52" y="41">PLC 01</text><text x="52" y="101">PLC 02</text><text x="52" y="161">PLC n</text>
+            <text x="220" y="92"><tspan data-l="en">Acquisition</tspan><tspan data-l="fr">Acquisition</tspan></text>
+            <text x="220" y="109" class="s"><tspan data-l="en">+ rules engine</tspan><tspan data-l="fr">+ moteur de règles</tspan></text>
+            <text x="395" y="74" class="b">Supervision</text>
+            <text x="395" y="95" class="s"><tspan data-l="en">status · live</tspan><tspan data-l="fr">état · temps réel</tspan></text>
+            <text x="395" y="111" class="s"><tspan data-l="en">remote control</tspan><tspan data-l="fr">commande</tspan></text>
+            <text x="395" y="127" class="s"><tspan data-l="en">rules</tspan><tspan data-l="fr">règles</tspan></text>
+            <text x="521" y="101" class="s"><tspan data-l="en">Operator</tspan><tspan data-l="fr">Opérateur</tspan></text>
+            <text x="300" y="192" class="s"><tspan data-l="en">remote command</tspan><tspan data-l="fr">commande à distance</tspan></text>
+          </g>
+          <g class="sch__wire">
+            <path d="M94 36 H128 M94 96 H128 M94 156 H128 M128 36 V156"/>
+            <path d="M128 96 H158" marker-end="url(#arr)"/>
+            <path d="M280 96 H328" marker-end="url(#arr)"/>
+            <path d="M460 96 H488" marker-end="url(#arr)"/>
+            <path class="dash" d="M395 140 V176 H112 V158" marker-end="url(#arr)"/>
+          </g>
+        </svg>
+            <figcaption class="mono"><span data-l="en">Fig. 01 — Supervision loop</span><span data-l="fr">Fig. 01 — Boucle de supervision</span></figcaption>
+          </figure>
+        </article>
+
+        <article class="sys" id="sys-pv">
+          <div class="sys__text">
+            <p class="sys__n" aria-hidden="true">02</p>
+            <h3 class="sys__title"><span data-l="en">Photovoltaics</span><span data-l="fr">Photovoltaïque</span></h3>
+            <p class="sys__tag"><span data-l="en">Solar production monitoring with dashboards and KPIs.</span><span data-l="fr">Suivi de la production solaire avec tableaux de bord et KPI.</span></p>
+            <dl class="sys__swap">
+              <div class="before"><dt class="mono"><span data-l="en">Before</span><span data-l="fr">Avant</span></dt><dd><span data-l="en">Manual Excel reporting</span><span data-l="fr">Reporting manuel sur Excel</span></dd></div>
+              <div class="after"><dt class="mono"><span data-l="en">Now</span><span data-l="fr">Désormais</span></dt><dd><span data-l="en">Production of every site visible in one place</span><span data-l="fr">La production de tous les sites visible au même endroit</span></dd></div>
+            </dl>
+            <p class="sys__stack mono">.NET · Angular · SQL Server</p>
+          </div>
+          <figure class="sys__fig sch">
+            <svg viewBox="0 0 560 200" role="img" aria-label="Block diagram: solar sites feed a data collection layer, then a KPI engine, then dashboards. The manual Excel step is crossed out.">
+          <g class="sch__box">
+            <rect x="10" y="40" width="84" height="32"/><rect x="10" y="88" width="84" height="32"/><rect x="10" y="136" width="84" height="32"/>
+            <rect x="160" y="78" width="110" height="52"/>
+            <rect x="310" y="78" width="100" height="52"/>
+            <rect x="450" y="58" width="100" height="92"/>
+            <rect class="dash" x="310" y="8" width="100" height="34"/>
+          </g>
+          <g class="sch__wire">
+            <path d="M94 56 H128 M94 104 H128 M94 152 H128 M128 56 V152"/>
+            <path d="M128 104 H158" marker-end="url(#arr)"/>
+            <path d="M270 104 H308" marker-end="url(#arr)"/>
+            <path d="M410 104 H448" marker-end="url(#arr)"/>
+            <path class="x" d="M310 8 L410 42 M410 8 L310 42"/>
+            <path class="bars" d="M466 136 V118 M480 136 V106 M494 136 V96 M508 136 V100 M522 136 V88 M536 136 V94"/>
+          </g>
+          <g class="sch__txt">
+            <text x="52" y="60"><tspan data-l="en">Site A</tspan><tspan data-l="fr">Site A</tspan></text>
+            <text x="52" y="108"><tspan data-l="en">Site B</tspan><tspan data-l="fr">Site B</tspan></text>
+            <text x="52" y="156"><tspan data-l="en">Site n</tspan><tspan data-l="fr">Site n</tspan></text>
+            <text x="215" y="101"><tspan data-l="en">Collection</tspan><tspan data-l="fr">Collecte</tspan></text>
+            <text x="215" y="117" class="s">kWh · <tspan data-l="en">sites</tspan><tspan data-l="fr">sites</tspan></text>
+            <text x="360" y="101"><tspan data-l="en">KPI engine</tspan><tspan data-l="fr">Calcul KPI</tspan></text>
+            <text x="360" y="117" class="s"><tspan data-l="en">site · total</tspan><tspan data-l="fr">site · total</tspan></text>
+            <text x="500" y="76" class="s"><tspan data-l="en">Dashboards</tspan><tspan data-l="fr">Tableaux de bord</tspan></text>
+            <text x="360" y="59" class="s"><tspan data-l="en">Excel, by hand</tspan><tspan data-l="fr">Excel, à la main</tspan></text>
+          </g>
+        </svg>
+            <figcaption class="mono"><span data-l="en">Fig. 02 — Production monitoring chain</span><span data-l="fr">Fig. 02 — Chaîne de suivi de production</span></figcaption>
+          </figure>
+        </article>
+
+        <article class="sys" id="sys-waste">
+          <div class="sys__text">
+            <p class="sys__n" aria-hidden="true">03</p>
+            <h3 class="sys__title"><span data-l="en">Waste management</span><span data-l="fr">Gestion des déchets</span></h3>
+            <p class="sys__tag"><span data-l="en">Full domain model and indicators engine for the group’s subsidiaries.</span><span data-l="fr">Modèle métier complet et moteur d’indicateurs pour les filiales du groupe.</span></p>
+            <dl class="sys__swap">
+              <div class="before"><dt class="mono"><span data-l="en">Before</span><span data-l="fr">Avant</span></dt><dd><span data-l="en">Subsidiary data consolidated by hand</span><span data-l="fr">Données des filiales consolidées à la main</span></dd></div>
+              <div class="after"><dt class="mono"><span data-l="en">Now</span><span data-l="fr">Désormais</span></dt><dd><span data-l="en">Automated monthly reporting: recycling rate, recovery rate, cost per ton, compliance</span><span data-l="fr">Reporting mensuel automatisé&nbsp;: taux de recyclage, de valorisation, coût par tonne, conformité</span></dd></div>
+            </dl>
+            <p class="sys__stack mono">.NET · Angular · SQL Server</p>
+          </div>
+          <figure class="sys__fig sch">
+            <svg viewBox="0 0 560 200" role="img" aria-label="Block diagram: subsidiary data flows into a waste domain model with hazardous, non-hazardous and inert categories, then into an indicators engine, then a monthly report.">
+          <g class="sch__box">
+            <rect x="10" y="40" width="84" height="32"/><rect x="10" y="88" width="84" height="32"/><rect x="10" y="136" width="84" height="32"/>
+            <rect x="160" y="34" width="130" height="140"/>
+            <rect x="330" y="34" width="130" height="140"/>
+            <rect x="490" y="84" width="62" height="40"/>
+          </g>
+          <g class="sch__wire">
+            <path d="M94 56 H128 M94 104 H128 M94 152 H128 M128 56 V152"/>
+            <path d="M128 104 H158" marker-end="url(#arr)"/>
+            <path d="M290 104 H328" marker-end="url(#arr)"/>
+            <path d="M460 104 H488" marker-end="url(#arr)"/>
+            <path class="thin" d="M170 62 H280 M340 62 H450"/>
+          </g>
+          <g class="sch__txt">
+            <text x="52" y="60"><tspan data-l="en">Sub. 1</tspan><tspan data-l="fr">Filiale 1</tspan></text>
+            <text x="52" y="108"><tspan data-l="en">Sub. 2</tspan><tspan data-l="fr">Filiale 2</tspan></text>
+            <text x="52" y="156"><tspan data-l="en">Sub. n</tspan><tspan data-l="fr">Filiale n</tspan></text>
+            <text x="225" y="54" class="b"><tspan data-l="en">Domain</tspan><tspan data-l="fr">Domaine</tspan></text>
+            <text x="225" y="88" class="s"><tspan data-l="en">hazardous</tspan><tspan data-l="fr">dangereux</tspan></text>
+            <text x="225" y="112" class="s"><tspan data-l="en">non-hazardous</tspan><tspan data-l="fr">non dangereux</tspan></text>
+            <text x="225" y="136" class="s"><tspan data-l="en">inert</tspan><tspan data-l="fr">inertes</tspan></text>
+            <text x="395" y="54" class="b"><tspan data-l="en">Indicators</tspan><tspan data-l="fr">Indicateurs</tspan></text>
+            <text x="395" y="84" class="s"><tspan data-l="en">recycling rate</tspan><tspan data-l="fr">taux recyclage</tspan></text>
+            <text x="395" y="104" class="s"><tspan data-l="en">recovery rate</tspan><tspan data-l="fr">taux valorisation</tspan></text>
+            <text x="395" y="124" class="s"><tspan data-l="en">cost / ton</tspan><tspan data-l="fr">coût / tonne</tspan></text>
+            <text x="395" y="144" class="s"><tspan data-l="en">compliance</tspan><tspan data-l="fr">conformité</tspan></text>
+            <text x="521" y="101" class="s"><tspan data-l="en">Monthly</tspan><tspan data-l="fr">Rapport</tspan></text>
+            <text x="521" y="115" class="s"><tspan data-l="en">report</tspan><tspan data-l="fr">mensuel</tspan></text>
+          </g>
+        </svg>
+            <figcaption class="mono"><span data-l="en">Fig. 03 — From subsidiary data to monthly report</span><span data-l="fr">Fig. 03 — Des données filiales au rapport mensuel</span></figcaption>
+          </figure>
+        </article>
+
+        <article class="sys" id="sys-gipa">
+          <div class="sys__text">
+            <p class="sys__n" aria-hidden="true">04</p>
+            <h3 class="sys__title">GIPA</h3>
+            <p class="sys__tag"><span data-l="en">React Native / Expo app and back-office for the Guard, Controller and Raw Milk portals.</span><span data-l="fr">Appli React Native / Expo et back-office pour les portails Gardien, Contrôleur et Lait cru.</span></p>
+            <dl class="sys__swap">
+              <div class="after"><dt class="mono"><span data-l="en">Does</span><span data-l="fr">Fonctions</span></dt><dd><span data-l="en">Truck movement tracking, temperature checks with threshold alerts, visitor registration</span><span data-l="fr">Suivi des camions, contrôles de température avec alertes de seuil, enregistrement des visiteurs</span></dd></div>
+              <div class="after"><dt class="mono"><span data-l="en">Also</span><span data-l="fr">Aussi</span></dt><dd><span data-l="en">A documented, feature-based architecture the team can onboard onto</span><span data-l="fr">Une architecture par fonctionnalités, documentée, facile à prendre en main</span></dd></div>
+            </dl>
+            <p class="sys__stack mono">React Native · Expo · .NET · SQL Server</p>
+          </div>
+          <figure class="sys__fig sch">
+            <svg viewBox="0 0 560 200" role="img" aria-label="Block diagram: a mobile app with Guard, Controller and Raw Milk portals talks to an API and back-office. A temperature trace crosses a threshold and raises an alert.">
+          <g class="sch__box">
+            <rect x="14" y="8" width="96" height="184" rx="12"/>
+            <rect x="26" y="40" width="72" height="30"/><rect x="26" y="82" width="72" height="30"/><rect x="26" y="124" width="72" height="30"/>
+            <rect x="160" y="78" width="80" height="44"/>
+            <rect x="290" y="56" width="110" height="88"/>
+          </g>
+          <g class="sch__wire">
+            <path class="chart" d="M54 178 H70"/>
+            <path d="M110 100 H158" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <path d="M240 100 H288" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <path class="chart" d="M440 30 V170 H552"/>
+            <path class="dash chart" d="M440 76 H552"/>
+            <path class="chart" d="M440 140 L460 132 L478 136 L494 118 L508 104 L520 70 L534 90 L550 124"/>
+            <circle class="dot" cx="519" cy="74" r="4"/>
+          </g>
+          <g class="sch__txt">
+            <text x="62" y="28" class="s">Expo</text>
+            <text x="62" y="59" class="s"><tspan data-l="en">Guard</tspan><tspan data-l="fr">Gardien</tspan></text>
+            <text x="62" y="101" class="s"><tspan data-l="en">Controller</tspan><tspan data-l="fr">Contrôleur</tspan></text>
+            <text x="62" y="143" class="s"><tspan data-l="en">Raw milk</tspan><tspan data-l="fr">Lait cru</tspan></text>
+            <text x="200" y="104">API</text>
+            <text x="345" y="76" class="b">Back-office</text>
+            <text x="345" y="98" class="s"><tspan data-l="en">trucks</tspan><tspan data-l="fr">camions</tspan></text>
+            <text x="345" y="114" class="s"><tspan data-l="en">temp. checks</tspan><tspan data-l="fr">contrôles temp.</tspan></text>
+            <text x="345" y="130" class="s"><tspan data-l="en">visitors</tspan><tspan data-l="fr">visiteurs</tspan></text>
+            <text x="496" y="186" class="s">t</text>
+            <text x="432" y="26" class="s l">°C</text>
+            <text x="552" y="92" class="s r"><tspan data-l="en">threshold</tspan><tspan data-l="fr">seuil</tspan></text>
+            <text x="505" y="62" class="s r"><tspan data-l="en">alert</tspan><tspan data-l="fr">alerte</tspan></text>
+          </g>
+        </svg>
+            <figcaption class="mono"><span data-l="en">Fig. 04 — Gate portals and temperature alert</span><span data-l="fr">Fig. 04 — Portails d’entrée et alerte température</span></figcaption>
+          </figure>
+        </article>
+
+      </div>
+      <div class="systems__tabs mono" role="group" aria-label="Jump to a system">
+        <button type="button" data-sys="0"><i class="systems__fill"></i><span class="n">01</span> <span data-l="en">PLC management</span><span data-l="fr">Gestion des automates</span></button>
+        <button type="button" data-sys="1"><i class="systems__fill"></i><span class="n">02</span> <span data-l="en">Photovoltaics</span><span data-l="fr">Photovoltaïque</span></button>
+        <button type="button" data-sys="2"><i class="systems__fill"></i><span class="n">03</span> <span data-l="en">Waste management</span><span data-l="fr">Gestion des déchets</span></button>
+        <button type="button" data-sys="3"><i class="systems__fill"></i><span class="n">04</span> GIPA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 WORK ================= -->
+  <section class="work" id="work" data-theme="dark">
+    <div class="wrap">
+      <p class="label mono">(03) <span data-l="en">Selected work</span><span data-l="fr">Projets choisis</span></p>
+      <h2 class="title" data-split><span data-l="en">Outside the day job</span><span data-l="fr">En dehors du bureau</span></h2>
+    </div>
+
+    <div class="cards">
+      <article class="card card--hot" id="work-sabeel" style="--i:0">
+        <div class="card__info">
+          <p class="card__meta mono"><span>01 / 06</span><span data-l="en">Mobile · End-of-studies project · Inspark · 2025</span><span data-l="fr">Mobile · Projet de fin d’études · Inspark · 2025</span></p>
+          <h3 class="card__title" style="--fit:3.3">Sabeel</h3>
+          <p data-l="en">A mobile app that supports the social reintegration of former prisoners: job offers and training matched to each profile, a directory of psychologists and support services nearby, and a daily check-in rewarded with points. Arabic interface, right to left.</p>
+          <p data-l="fr">Une appli mobile qui accompagne la réinsertion sociale des anciens détenus&nbsp;: offres d’emploi et formations adaptées au profil, annuaire de psychologues et de services d’aide à proximité, et un suivi quotidien récompensé par des points. Interface en arabe, de droite à gauche.</p>
+          <ul class="chips"><li>Flutter</li><li>Spring Boot</li><li>PostgreSQL</li><li>Keycloak</li><li>Docker</li></ul>
+        </div>
+        <div class="card__media card__media--phones">
+          <img src="assets/projects/sabeel-1.jpg" width="540" height="1200" loading="lazy" alt="Sabeel onboarding screen, in Arabic">
+          <img src="assets/projects/sabeel-2.jpg" width="540" height="1200" loading="lazy" alt="Sabeel home screen with the daily check-in and points">
+          <img src="assets/projects/sabeel-3.jpg" width="540" height="1200" loading="lazy" alt="Sabeel resources screen with nearby psychologists">
+        </div>
+        <div class="card__shade" aria-hidden="true"></div>
+      </article>
+
+      <article class="card card--ink" id="work-surgeryapp" style="--i:1">
+        <div class="card__info">
+          <p class="card__meta mono"><span>02 / 06</span><span data-l="en">Mobile · Patient care</span><span data-l="fr">Mobile · Suivi patient</span></p>
+          <h3 class="card__title" style="--fit:5.2">SurgeryApp</h3>
+          <p data-l="en">Helps patients get ready for an operation. Doses and instructions sit on one daily timeline. Enter the surgery time and how long to fast, and the app tells you when to stop eating.</p>
+          <p data-l="fr">Aide les patients à se préparer à une opération. Médicaments et consignes sont réunis sur le programme du jour. On indique l’heure de l’opération et la durée du jeûne, et l’appli donne l’heure à laquelle arrêter de manger.</p>
+          <ul class="chips"><li>Flutter</li><li>Node / Express</li><li>MongoDB</li></ul>
+        </div>
+        <div class="card__media card__media--clip">
+          <div class="clip">
+            <video src="assets/projects/surgeryapp.mp4" poster="assets/projects/surgeryapp.jpg" width="540" height="1200" muted loop playsinline controls preload="none" aria-label="SurgeryApp screen recording, no sound"></video>
+          </div>
+          <div class="clip__side">
+            <ol class="clip__steps">
+              <li><button type="button" data-from="0" data-still="0.5"><i class="clip__fill" aria-hidden="true"></i><span data-l="en">Today’s schedule</span><span data-l="fr">Le programme du jour</span></button></li>
+              <li><button type="button" data-from="2.5" data-still="4.8"><i class="clip__fill" aria-hidden="true"></i><span data-l="en">Pre-op instructions</span><span data-l="fr">Consignes pré-opératoires</span></button></li>
+              <li><button type="button" data-from="5.65" data-still="7.6"><i class="clip__fill" aria-hidden="true"></i><span data-l="en">Surgery date and time</span><span data-l="fr">Date et heure de l’opération</span></button></li>
+              <li><button type="button" data-from="10.91" data-still="14.5"><i class="clip__fill" aria-hidden="true"></i><span data-l="en">When to start fasting</span><span data-l="fr">Début du jeûne</span></button></li>
+            </ol>
+            <button class="clip__play mono" type="button"><span class="clip__pause"><span data-l="en">Pause video</span><span data-l="fr">Mettre en pause</span></span><span class="clip__resume"><span data-l="en">Play video</span><span data-l="fr">Lire la vidéo</span></span></button>
+          </div>
+        </div>
+        <div class="card__shade" aria-hidden="true"></div>
+      </article>
+      <article class="card card--paper" id="work-automation" style="--i:2">
+        <div class="card__info">
+          <p class="card__meta mono"><span>03 / 06</span><span data-l="en">Web · Decision support</span><span data-l="fr">Web · Aide à la décision</span></p>
+          <h3 class="card__title"><span data-l="en" style="--fit:5.5">Process automation</span><span data-l="fr" style="--fit:7.2">Automatisation des processus</span></h3>
+          <p data-l="en">Describe a business process in plain text: the platform finds its steps and actors, scores how much of it can be automated and suggests improvements.</p>
+          <p data-l="fr">On décrit un processus métier en texte libre&nbsp;: la plateforme en détecte les étapes et les acteurs, évalue son potentiel d’automatisation et propose des améliorations.</p>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Node / Express</li><li>MongoDB</li></ul>
+        </div>
+        <div class="card__media"><img src="assets/projects/process-automation.jpg" width="1600" height="1000" loading="lazy" alt="Process automation dashboard: processes scored by automation potential"></div>
+        <div class="card__shade" aria-hidden="true"></div>
+      </article>
+
+      <article class="card card--ink" id="work-eurojobmatch" style="--i:3">
+        <div class="card__info">
+          <p class="card__meta mono"><span>04 / 06</span><span data-l="en">Web · Job matching</span><span data-l="fr">Web · Matching d’offres</span></p>
+          <h3 class="card__title" style="--fit:6.7">EuroJobMatch</h3>
+          <p data-l="en">Collects job offers across Europe from official sources, scores each one against your profile (0–100 %, with the skills you’re missing) and tracks your applications. English, French and Arabic.</p>
+          <p data-l="fr">Rassemble les offres d’emploi en Europe depuis des sources officielles, calcule la compatibilité avec votre profil (0–100 %, avec les compétences manquantes) et suit vos candidatures. Anglais, français et arabe.</p>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>scikit-learn</li></ul>
+        </div>
+        <div class="card__media"><img src="assets/projects/eurojobmatch.jpg" width="1600" height="1000" loading="lazy" alt="EuroJobMatch job list with a match percentage on each offer"></div>
+        <div class="card__shade" aria-hidden="true"></div>
+      </article>
+
+      <article class="card card--paper" id="work-joy" style="--i:4">
+        <div class="card__info">
+          <p class="card__meta mono"><span>05 / 06</span><span data-l="en">Web · SaaS booking</span><span data-l="fr">Web · Réservation SaaS</span></p>
+          <h3 class="card__title" style="--fit:3.3">Joy&amp;</h3>
+          <p data-l="en">Online booking for service businesses (salons, coaches, studios, clinics). Each business gets its own booking website from a template, with a calendar, Stripe payments and a bookings dashboard.</p>
+          <p data-l="fr">Réservation en ligne pour les entreprises de services (salons, coachs, studios, cliniques). Chaque entreprise a son site de réservation à partir d’un modèle, avec calendrier, paiement Stripe et tableau de bord.</p>
+          <ul class="chips"><li>Next.js</li><li>Spring Boot</li><li>PostgreSQL</li><li>Stripe</li><li>Tailwind</li></ul>
+        </div>
+        <div class="card__media"><img src="assets/projects/booking.jpg" width="1600" height="1000" loading="lazy" alt="Joy& booking platform: choosing a template for a business booking website"></div>
+        <div class="card__shade" aria-hidden="true"></div>
+      </article>
+
+      <article class="card card--ink" id="work-carb" style="--i:5">
+        <div class="card__info">
+          <p class="card__meta mono"><span>06 / 06</span><span data-l="en">Web · Health tracking</span><span data-l="fr">Web · Suivi santé</span></p>
+          <h3 class="card__title" style="--fit:5">Carb Cycle</h3>
+          <p data-l="en">A 56-day carb-cycling diet tracker: daily targets calculated from your weight, height and activity, meal logging in a few taps, and weekly insights. English, French and Arabic.</p>
+          <p data-l="fr">Un suivi de régime en carb cycling sur 56 jours&nbsp;: objectifs quotidiens calculés selon le poids, la taille et l’activité, saisie des repas en quelques gestes et bilans hebdomadaires. Anglais, français et arabe.</p>
+          <ul class="chips"><li>React</li><li>Vite</li><li>Tailwind</li><li>Node / Express</li><li>SQLite</li></ul>
+        </div>
+        <div class="card__media"><img src="assets/projects/carb-cycle.jpg" width="1600" height="1000" loading="lazy" alt="Carb Cycle Tracker overview: calories left today and macro rings"></div>
+        <div class="card__shade" aria-hidden="true"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 04 ALSO BUILT ================= -->
+  <section class="more" id="more" data-theme="dark">
+    <div class="wrap">
+      <p class="label mono">(04) <span data-l="en">Also built</span><span data-l="fr">Également réalisés</span></p>
+      <ul class="rows">
+        <li class="row" id="built-collabhub" data-reveal="up">
+          <span class="row__n mono">01</span>
+          <span class="row__name">CollabHub</span>
+          <span class="row__desc"><span data-l="en">Connects professionals with projects through automated CV analysis and smart matching.</span><span data-l="fr">Met en relation professionnels et projets grâce à l’analyse automatique des CV et un matching intelligent.</span></span>
+          <span class="row__stack mono">React · Node · MongoDB · Tailwind</span>
+        </li>
+        <li class="row" id="built-electrogo" data-reveal="up">
+          <span class="row__n mono">02</span>
+          <a class="row__name" href="https://github.com/dhiaaissa70/Electrigo" rel="noopener">ElectroGo <span class="row__arrow" aria-hidden="true">↗</span></a>
+          <span class="row__desc"><span data-l="en">Electric vehicle rental with a real-time map and charging station management, on Android and iOS.</span><span data-l="fr">Location de véhicules électriques avec carte en temps réel et gestion des bornes, sur Android et iOS.</span></span>
+          <span class="row__stack mono">React Native · Node · MongoDB</span>
+        </li>
+        <li class="row" id="built-khadamni" data-reveal="up">
+          <span class="row__n mono">03</span>
+          <span class="row__name">Khadamni</span>
+          <span class="row__desc"><span data-l="en">Marketplace for freelancers, clients and trainers, with profiles, listings and search.</span><span data-l="fr">Marketplace pour freelances, clients et formateurs, avec profils, annonces et recherche.</span></span>
+          <span class="row__stack mono">Java · Symfony · MySQL</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 05 PATH & STACK ================= -->
+  <section class="path" id="path" data-theme="light">
+    <div class="wrap">
+      <p class="label mono">(05) <span data-l="en">Path &amp; stack</span><span data-l="fr">Parcours &amp; stack</span></p>
+      <h2 class="title" data-split><span data-l="en">How I got here</span><span data-l="fr">Mon parcours</span></h2>
+
+      <ol class="timeline">
+        <li class="tl">
+          <span class="tl__year">2025 →</span>
+          <span class="tl__role"><span data-l="en">Software Engineer</span><span data-l="fr">Ingénieur logiciel</span></span>
+          <span class="tl__place mono">Poulina Group Holding, Tunis</span>
+        </li>
+        <li class="tl">
+          <span class="tl__year">2022–25</span>
+          <span class="tl__role"><span data-l="en">Engineering degree, Computer Science</span><span data-l="fr">Diplôme d’ingénieur en informatique</span></span>
+          <span class="tl__place mono">ESPRIT</span>
+        </li>
+        <li class="tl">
+          <span class="tl__year">2019–22</span>
+          <span class="tl__role"><span data-l="en">Applied Bachelor’s, Information Technology</span><span data-l="fr">Licence appliquée en technologies de l’informatique</span></span>
+          <span class="tl__place mono">ISET Radès</span>
+        </li>
+      </ol>
+
+      <div class="skills">
+        <div class="skill"><h3 class="mono">Mobile</h3><ul><li>React Native</li><li>Expo</li><li>Flutter</li><li>Android</li><li>iOS</li></ul></div>
+        <div class="skill"><h3 class="mono">Frontend</h3><ul><li>Angular</li><li>React</li><li>Vue.js</li><li>TypeScript</li><li>Tailwind</li></ul></div>
+        <div class="skill"><h3 class="mono">Backend</h3><ul><li>.NET / C#</li><li>Spring Boot</li><li>Node / Express</li><li>Laravel</li><li>Symfony</li></ul></div>
+        <div class="skill"><h3 class="mono"><span data-l="en">Data</span><span data-l="fr">Données</span></h3><ul><li>SQL Server</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul></div>
+        <div class="skill"><h3 class="mono"><span data-l="en">Tools</span><span data-l="fr">Outils</span></h3><ul><li>Git / GitHub</li><li>Docker</li><li>Postman</li><li>REST APIs</li></ul></div>
+        <div class="skill"><h3 class="mono"><span data-l="en">Languages</span><span data-l="fr">Langues</span></h3><ul><li><span data-l="en">Arabic</span><span data-l="fr">Arabe</span> C2</li><li><span data-l="en">French</span><span data-l="fr">Français</span> B2</li><li><span data-l="en">English</span><span data-l="fr">Anglais</span> B2</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 CONTACT ================= -->
+  <section class="contact" id="contact" data-theme="hot">
+    <div class="wrap">
+      <p class="label mono">(06) Contact</p>
+      <h2 class="contact__q" data-split><span data-l="en">Got manual work that should be a system?</span><span data-l="fr">Du travail manuel qui devrait être un système&nbsp;?</span></h2>
+      <a class="contact__mail" href="mailto:dhiaaissa56@gmail.com" data-cursor="Write|Écrire" data-magnetic>dhiaaissa56@gmail.com</a>
+      <ul class="contact__list mono">
+        <li><a href="tel:+21620721772">+216 20 721 772</a></li>
+        <li><a href="https://www.linkedin.com/in/dhia-aissa-96b65b203" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/dhiaaissa" rel="noopener">GitHub ↗</a></li>
+        <li><a href="assets/cv/cv-dhia-aissa-en.pdf" download data-cursor="PDF|PDF">CV · English ↓</a></li>
+        <li><a href="assets/cv/cv-dhia-aissa-fr.pdf" download data-cursor="PDF|PDF">CV · Français ↓</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-theme="dark">
+  <p class="foot__name" aria-hidden="true">Dhia Aissa</p>
+  <div class="foot__row mono">
+    <span>© 2026 Dhia Aissa</span>
+    <span>Ben Arous, TN · <time class="clock">--:--</time></span>
+    <a href="#top"><span data-l="en">Back to top ↑</span><span data-l="fr">Haut de page ↑</span></a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
